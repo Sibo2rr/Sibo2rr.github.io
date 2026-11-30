@@ -428,14 +428,14 @@ h1 span { color: var(--accent); }
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
         <img src="asset/hero-habi12k-poster.webp" alt="" width="1440" height="810" fetchpriority="high">
-        <video id="hero-film" muted loop playsinline preload="none" aria-label="HABI-12K dataset video"
+        <video id="hero-film" loop playsinline preload="none" aria-label="HABI-12K dataset video"
                data-webm="asset/hero-habi12k-palette-1080p60.webm"></video>
         <div class="hero-controls">
           <button class="hero-playback" id="hero-playback" type="button" aria-controls="hero-film" hidden>
             <span class="hero-playback-icon" aria-hidden="true"></span><span id="hero-playback-label">Play video</span>
           </button>
           <button class="hero-sound" id="hero-sound" type="button" aria-controls="hero-film"
-                  aria-label="Video sound" aria-pressed="false" title="Unmute video" hidden>
+                  aria-label="Video sound" aria-pressed="true" title="Mute video" hidden>
             <span class="hero-sound-icon" aria-hidden="true"></span>
           </button>
         </div>
@@ -452,9 +452,9 @@ h1 span { color: var(--accent); }
         <p id="equal-contribution"><small>*equal contribution</small></p>
         <p class="hero-affiliation">Inception3D Lab, Westlake University</p>
         <div class="hero-actions">
-          <button type="button" disabled>
-            <img class="resource-icon" src="asset/arxiv.svg" alt=""> Paper(In coming)
-          </button>
+          <a href="https://arxiv.org/pdf/2611.37118" target="_blank" rel="noopener">
+            <img class="resource-icon" src="asset/arxiv.svg" alt=""> Paper
+          </a>
           <a class="hero-download" href="https://huggingface.co/datasets/Inception3D/HABI-12K" target="_blank" rel="noopener">
             <img class="resource-icon" src="asset/huggingface.svg" alt=""> Hugging Face
           </a>
@@ -673,7 +673,7 @@ h1 span { color: var(--accent); }
     film.play().catch(updatePlaybackControl);
   }
 
-  film.muted = true;
+  updateSoundControl();
   film.addEventListener('loadeddata', () => film.classList.add('has-frame'));
   film.addEventListener('playing', updatePlaybackControl);
   film.addEventListener('pause', updatePlaybackControl);
