@@ -664,13 +664,24 @@ h1 span { color: var(--accent); }
     sound.title = film.muted ? 'Unmute video' : 'Mute video';
   }
 
+  function shouldPlay() {
+    return wantsPlayback && onScreen && !document.hidden;
+  }
+
   function syncPlayback() {
-    if (!wantsPlayback || !onScreen || document.hidden) {
+    if (!shouldPlay()) {
       film.pause();
       return;
     }
     if (!film.hasAttribute('src')) film.src = source;
-    film.play().catch(updatePlaybackControl);
+    film.play().catch(error => {
+      if (error.name === 'NotAllowedError' && !film.muted && shouldPlay()) {
+        film.muted = true;
+        film.play().catch(updatePlaybackControl);
+      } else {
+        updatePlaybackControl();
+      }
+    });
   }
 
   updateSoundControl();
