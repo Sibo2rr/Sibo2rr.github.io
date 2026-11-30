@@ -362,11 +362,29 @@ h1 span { color: var(--accent); }
 .comparison-notes { padding: 11px clamp(13px, 2.1vw, 29px) 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
 .comparison-key { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink); }
 .comparison-key b { margin-right: 4px; }
-.related-work { padding-top: 1.25rem; }
-.related-work ul { margin: .25em 0 0; padding-inline-start: 1.25em; }
+.related-work { padding-top: 1.25rem; scroll-margin-top: var(--header-height); }
+.related-work ul { margin: 1rem 0 0; padding-inline-start: 1.25em; }
 .related-work a { color: var(--accent); }
 .related-work a:hover, .related-work a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
-.site-footer { border-top: 1px solid var(--line); }
+.citation {
+  padding-block: clamp(40px, 5vw, 72px);
+  scroll-margin-top: var(--header-height);
+}
+.citation-inner { text-align: left; }
+.related-work h2, .citation h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+.citation h2 { margin-bottom: 1rem; }
+.citation pre {
+  max-width: 56rem;
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font: .875rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.citation code { font: inherit; }
 .footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 15px; min-height: 82px; }
 @media (max-width: 850px) {
   .section-heading { align-items: start; flex-direction: column; }
@@ -626,17 +644,31 @@ h1 span { color: var(--accent); }
         <p class="table-note"><strong>Bold</strong> and <u>underlined</u> scores indicate first and second place within each camera group.</p>
       </article>
     </section>
-  </main>
-
-  <footer class="site-footer">
     <div class="shell related-work" id="related-work">
-      <p>Shout-out for these amazing work:</p>
+      <h2>Shout-out for these amazing work:</h2>
       <ul>
         <li><a href="https://dl3dv-10k.github.io/DL3DV-10K/" target="_blank" rel="noopener">DL3DV-10K: A Large-Scale Scene Dataset for Deep Learning-based 3D Vision</a></li>
         <li><a href="https://github.com/apple-aiml-research/ml-hypersim" target="_blank" rel="noopener">Hypersim: A Photorealistic Synthetic Dataset for Holistic Indoor Scene Understanding</a></li>
         <li><a href="https://dataset.realsee.ai/" target="_blank" rel="noopener">Realsee3D Dataset – Large-Scale Multi-View RGB-D Indoor Dataset</a></li>
       </ul>
     </div>
+    <section class="citation" id="bibtex" aria-labelledby="citation-title">
+      <div class="shell citation-inner">
+        <h2 id="citation-title">Citation</h2>
+        <pre><code id="citation-entry">@misc{wu2026habi12ksyntheticindoorworld,
+  title         = {HABI-12K: A Synthetic Indoor World Dataset},
+  author        = {Sibo Wu and Xiaoqian Liang and Zidu Wang and Anpei Chen},
+  year          = {2026},
+  eprint        = {2611.37118},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.37118},
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="shell footer-bar"><a href="#top" class="wordmark" target="_blank" rel="noopener"><span class="mark" aria-hidden="true"></span>HABI<span class="wordmark-accent"><span class="brand-dash">–</span>12K</span></a><a href="#top" target="_blank" rel="noopener">Back to top</a></div>
   </footer>
 <script>
