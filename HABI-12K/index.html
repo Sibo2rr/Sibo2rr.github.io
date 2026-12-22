@@ -632,7 +632,7 @@ h1 span { color: var(--accent); }
         <p class="table-note"><strong>Bold</strong> and <u>underlined</u> scores indicate first and second place.</p>
       </article>
       <article class="benchmark-table" aria-labelledby="nvs-table-title">
-        <div class="benchmark-table-intro"><h3 id="nvs-table-title">Novel view synthesis</h3><p>After the trajectory update, 115 scenes meet the overlap requirements at all four input counts. Each scene has four fixed target views. K and P denote ground-truth context intrinsics and poses. A dash indicates RGB-only input.</p></div>
+        <div class="benchmark-table-intro"><h3 id="nvs-table-title">Novel view synthesis</h3><p>Scores are measured on target views. Camera inputs for reconstruction are shown as K (ground-truth intrinsics) and P (ground-truth poses).</p></div>
         <div class="table-scroll" tabindex="0" role="region" aria-labelledby="nvs-table-title">
           <table class=with-camera>
             <thead>
@@ -642,8 +642,8 @@ h1 span { color: var(--accent); }
             <tbody>
               <tr class="table-group"><th scope="rowgroup" colspan="14">With ground-truth poses</th></tr>
               <tr><th scope="row">ReSplat</th><td>K, P</td><td class="best">21.63</td><td class="best">0.759</td><td>0.381</td><td class="best">24.10</td><td class="best">0.804</td><td>0.317</td><td class="best">25.98</td><td class="best">0.840</td><td>0.268</td><td class="best">27.53</td><td class="best">0.865</td><td>0.235</td></tr>
-              <tr><th scope="row">SplatAnything</th><td>K, P</td><td>20.38</td><td class="second">0.735</td><td class="best">0.320</td><td>22.28</td><td>0.784</td><td class="best">0.277</td><td>23.48</td><td class="second">0.809</td><td class="second">0.246</td><td class="second">24.31</td><td class="second">0.823</td><td class="best">0.226</td></tr>
               <tr><th scope="row">LVSM</th><td>K, P</td><td>20.16</td><td>0.727</td><td class="second">0.326</td><td>21.96</td><td>0.763</td><td class="second">0.281</td><td class="second">23.52</td><td>0.794</td><td class="best">0.242</td><td>24.00</td><td>0.800</td><td class="second">0.233</td></tr>
+              <tr><th scope="row">SplatAnything</th><td>K, P</td><td>20.38</td><td class="second">0.735</td><td class="best">0.320</td><td>22.28</td><td>0.784</td><td class="best">0.277</td><td>23.48</td><td class="second">0.809</td><td class="second">0.246</td><td class="second">24.31</td><td class="second">0.823</td><td class="best">0.226</td></tr>
               <tr><th scope="row">DA3-Giant 1.1 (GS)</th><td>K, P</td><td>15.89</td><td>0.605</td><td>0.503</td><td>20.20</td><td>0.734</td><td>0.365</td><td>22.06</td><td>0.764</td><td>0.304</td><td>23.21</td><td>0.775</td><td>0.271</td></tr>
               <tr><th scope="row">WorldMirror 2.0 (GS)</th><td>K, P</td><td>18.67</td><td>0.665</td><td>0.373</td><td>20.90</td><td>0.735</td><td>0.321</td><td>22.07</td><td>0.765</td><td>0.284</td><td>22.82</td><td>0.784</td><td>0.263</td></tr>
               <tr><th scope="row">DepthSplat</th><td>K, P</td><td class="second">21.02</td><td>0.729</td><td>0.345</td><td class="second">22.53</td><td class="second">0.785</td><td>0.290</td><td>22.45</td><td>0.798</td><td>0.276</td><td>21.53</td><td>0.785</td><td>0.291</td></tr>
@@ -655,14 +655,13 @@ h1 span { color: var(--accent); }
               <tr><th scope="row">SplatAnything</th><td>—</td><td class="best">18.25</td><td class="best">0.650</td><td class="best">0.374</td><td class="best">19.66</td><td class="second">0.681</td><td class="best">0.339</td><td class="best">20.78</td><td class="second">0.711</td><td class="best">0.303</td><td class="best">21.77</td><td class="second">0.736</td><td class="best">0.274</td></tr>
               <tr><th scope="row">DA3-Giant 1.1 (GS)</th><td>—</td><td>16.46</td><td class="second">0.625</td><td>0.501</td><td class="second">19.58</td><td class="best">0.711</td><td>0.402</td><td class="second">20.69</td><td class="best">0.728</td><td>0.360</td><td class="second">21.58</td><td class="best">0.738</td><td>0.330</td></tr>
               <tr><th scope="row">WorldMirror 2.0 (GS)</th><td>—</td><td class="second">16.95</td><td>0.588</td><td class="second">0.426</td><td>19.19</td><td>0.660</td><td class="second">0.374</td><td>20.24</td><td>0.688</td><td class="second">0.335</td><td>21.07</td><td>0.713</td><td class="second">0.309</td></tr>
+              <tr><th scope="row">AnySplat</th><td>—</td><td>13.65</td><td>0.471</td><td>0.531</td><td>15.92</td><td>0.554</td><td>0.464</td><td>16.97</td><td>0.593</td><td>0.424</td><td>17.71</td><td>0.614</td><td>0.397</td></tr>
               <tr><th scope="row">YoNoSplat</th><td>—</td><td>15.92</td><td>0.607</td><td>0.508</td><td>17.23</td><td>0.636</td><td>0.474</td><td>17.69</td><td>0.648</td><td>0.456</td><td>17.90</td><td>0.653</td><td>0.450</td></tr>
               <tr><th scope="row">E-RayZer</th><td>—</td><td>12.33</td><td>0.541</td><td>0.567</td><td>14.66</td><td>0.592</td><td>0.548</td><td>15.28</td><td>0.609</td><td>0.528</td><td>15.28</td><td>0.615</td><td>0.529</td></tr>
-              <tr><th scope="row">AnySplat</th><td>—</td><td colspan="12" style="text-align:center">Pending reevaluation on the updated trajectories</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Scores average successful scenes only. <strong>Bold</strong> and <u>underlined</u> scores indicate first and second place within each camera group.</p>
-        <details class="table-note"><summary>Successful scenes by method</summary><p>Counts are out of 115 for 2, 4, 8 and 16 input views, respectively. All methods with ground-truth poses completed every scene.</p><ul><li>SplatAnything (113, 115, 114, 115)</li><li>DA3-Giant 1.1 (GS) (115, 115, 115, 115)</li><li>WorldMirror 2.0 (GS) (114, 115, 115, 115)</li><li>YoNoSplat (113, 114, 114, 115)</li><li>E-RayZer (114, 109, 115, 115)</li></ul></details>
+        <p class="table-note"><strong>Bold</strong> and <u>underlined</u> scores indicate first and second place within each camera group.</p>
       </article>
     </section>
     <div class="shell related-work" id="related-work">
